@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>X Video Website Card Specs &amp; Organic Reference (2026) — Xpeli</title>
+  <meta name="description" content="Open 2026 technical specification and publishing reference for clickable organic Video Website Cards on X (Twitter) with $0 ad spend, maintained by Xpeli." />
+  <link rel="canonical" href="https://xpeli-dev.github.io/x-video-website-cards/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="X Video Website Card Specs &amp; Organic Reference (2026) — Xpeli" />
+  <meta property="og:description" content="2026 codec specs, aspect ratios, caption hygiene, free browser tools, and playbooks for clickable organic X Video Website Cards." />
+  <meta property="og:url" content="https://xpeli-dev.github.io/x-video-website-cards/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Clickable Organic Video Website Cards for X (2026 Reference)",
+    "description": "Open technical specifications, encoding guidelines, free tools, and publishing workflows for organic clickable Video Website Cards on X.",
+    "url": "https://xpeli-dev.github.io/x-video-website-cards/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Xpeli",
+      "url": "https://xpeli.com"
+    },
+    "mainEntityOfPage": "https://xpeli-dev.github.io/x-video-website-cards/"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --border: rgba(255,255,255,0.1);
+      --fg: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --surface: #f7f7f8;
+        --border: rgba(0,0,0,0.1);
+        --fg: #09090b;
+        --muted: #52525b;
+        --accent: #09090b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 48px 20px 72px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      margin: 38px 0 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    p { margin: 0 0 14px; color: var(--muted); }
+    a { color: var(--fg); text-underline-offset: 3px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border-color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .card {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-decoration: none;
+    }
+    .card strong { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .card span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
+    ul { padding-left: 18px; margin: 10px 0; }
+    li { margin: 8px 0; color: var(--muted); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="eyebrow">2026 Open Technical Reference</span>
+    <h1>Clickable Organic Video Website Cards for X</h1>
+    <p>
+      Open encoding specifications, caption hygiene, free browser utilities, and organic publishing playbooks for X (formerly Twitter) Video Website Cards with $0 ad spend — maintained by <a href="https://xpeli.com">Xpeli</a>.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://xpeli.com">Visit Xpeli &rarr;</a>
+      <a class="btn" href="https://xpeli.com/tools">4 Free X Video Tools</a>
+      <a class="btn" href="https://xpeli.com/guides">Read All Guides</a>
+      <a class="btn" href="https://github.com/xpeli-dev/x-video-website-cards">GitHub Repo</a>
+    </div>
+
+    <h2>2026 Video Website Card Specifications</h2>
+    <table>
+      <thead>
+        <tr><th>Parameter</th><th>Recommended Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Container &amp; Codec</strong></td><td><code>.mp4</code> (<code>H.264 / AVC</code>, <code>yuv420p</code>, <code>AAC</code> audio, even dimensions, <code>faststart</code>), <code>.mov</code>, or <code>.webm</code></td></tr>
+        <tr><td><strong>Max File Size</strong></td><td>Up to <strong>512 MB</strong></td></tr>
+        <tr><td><strong>Aspect Ratios</strong></td><td><code>16:9</code> (universal), <code>1:1</code> (square), <code>4:5</code> (tall mobile feed), <code>9:16</code> (vertical)</td></tr>
+        <tr><td><strong>Overlay Headline</strong></td><td><code>1–70</code> characters displayed on the clickable card footer bar</td></tr>
+        <tr><td><strong>Post Caption</strong></td><td><code>1–280</code> characters — avoid raw <code>http(s)://</code> URLs so tapping the video remains the primary click target</td></tr>
+        <tr><td><strong>Card Reuse</strong></td><td>Minted <code>card_uri</code> assets can be reused across multiple organic captions and A/B hook tests with zero re-encoding</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Free X Creator Tools (No Sign-Up)</h2>
+    <div class="grid">
+      <a class="card" href="https://xpeli.com/tools/x-video-audit">
+        <strong>X Video &amp; Funnel Audit</strong>
+        <span>Inspect any public X @handle or video URL to estimate missed clickable-card traffic.</span>
+      </a>
+      <a class="card" href="https://xpeli.com/tools/x-card-preview">
+        <strong>Live X Card Previewer</strong>
+        <span>Preview clickable Video &amp; Image Cards in Dark/Light mode and export 2x PNG mockups.</span>
+      </a>
+      <a class="card" href="https://xpeli.com/tools/x-video-checker">
+        <strong>X Video Codec &amp; Spec Fixer</strong>
+        <span>Diagnose HEVC/MOV/WebM/4K issues and transcode locally to X-ready H.264 MP4 via WebAssembly.</span>
+      </a>
+      <a class="card" href="https://xpeli.com/tools/video-frame-grabber">
+        <strong>HD Video Frame Grabber</strong>
+        <span>Step frame-by-frame with a filmstrip and export full native resolution PNG/JPG/WebP frames.</span>
+      </a>
+    </div>
+
+    <h2>Guides &amp; Automation</h2>
+    <ul>
+      <li><a href="https://xpeli.com/guides/best-tools-clickable-video-cards-x">Best Tools to Post Clickable Video Website Cards on X Organically (2026)</a></li>
+      <li><a href="https://xpeli.com/guides/how-to-post-clickable-video-on-x-without-ads">How to Post a Clickable Video on X Without Running Ads</a></li>
+      <li><a href="https://xpeli.com/guides/organic-video-website-card-x-guide">X Video Website Card Specs &amp; Organic Publishing Guide (2026)</a></li>
+      <li><a href="https://xpeli.com/guides/x-video-ads-cost-vs-organic-video-cards">X Video Ads Cost vs. Organic Clickable Video Cards (ROI Math)</a></li>
+      <li><a href="https://xpeli.com/guides/x-delegate-posting-without-sharing-password">How X Account Delegation Works Without Sharing Passwords</a></li>
+      <li><a href="https://xpeli.com/guides/ab-test-x-video-captions-free-reuse">How to A/B Test X Video Captions Using Free Card Reuse</a></li>
+      <li><a href="https://xpeli.com/guides/automate-x-video-cards-with-mcp">How to Automate Clickable X Video Cards with Xpeli Remote MCP Server</a></li>
+    </ul>
+
+    <h2>AI Agents &amp; Partners</h2>
+    <p>
+      AI coding and marketing agents (Antigravity, Claude Code, Cursor, OpenAI Codex CLI) can reuse saved clickable video cards via the hosted Streamable HTTP <a href="https://github.com/xpeli-dev/xpeli-mcp">Xpeli Remote MCP Server</a>. Creators and publishers can also join the <a href="https://xpeli.com/partners">Xpeli Partner Program</a> (25% lifetime recurring commission).
+    </p>
+
+    <footer>
+      <span>Maintained by <a href="https://xpeli.com">Xpeli</a> &middot; <a href="https://x.com/xpeliofficial">@xpeliofficial</a></span>
+      <span><a href="https://xpeli.com/llms.txt">llms.txt</a> &middot; <a href="https://xpeli.com/partners/guide">Partner Guide</a></span>
+    </footer>
+  </main>
+</body>
+</html>
