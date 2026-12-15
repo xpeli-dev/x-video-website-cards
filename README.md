@@ -1,20 +1,21 @@
 # Clickable Organic Video Website Cards for X (2026 Reference)
 
 [![Website](https://img.shields.io/badge/Website-xpeli.com-000000?style=flat-square)](https://xpeli.com)
-[![Guides](https://img.shields.io/badge/Guides-xpeli.com%2Fguides-222222?style=flat-square)](https://xpeli.com/guides)
+[![Docs Site](https://img.shields.io/badge/GitHub%20Pages-Live%20Reference-111111?style=flat-square)](https://xpeli-dev.github.io/x-video-website-cards/)
+[![Free Tools](https://img.shields.io/badge/Free%20Tools-xpeli.com%2Ftools-222222?style=flat-square)](https://xpeli.com/tools)
 [![X](https://img.shields.io/badge/X-@xpeliofficial-000000?style=flat-square)](https://x.com/xpeliofficial)
 
 An open technical reference and playbook for publishing **clickable organic Video Website Cards on X (formerly Twitter)** with **$0 X ad spend** — maintained by **[Xpeli](https://xpeli.com)**.
+
+Browse the formatted reference site on GitHub Pages: **[xpeli-dev.github.io/x-video-website-cards](https://xpeli-dev.github.io/x-video-website-cards/)**
 
 ---
 
 ## What Is an Organic Video Website Card?
 
-Standard X posts with a video plus a raw URL in the caption face two structural bottlenecks:
-1. Tapping the video opens a fullscreen player instead of your website.
-2. External links in the tweet body often see reduced organic distribution.
+Standard organic X video posts only open the fullscreen media player when tapped, forcing creators to drop raw URLs in replies or captions.
 
-A **Video Website Card** attaches your destination URL directly to the native video container — the entire video surface plus the bottom headline/domain overlay becomes a direct tap-through to your landing page, with **no raw link in the caption** and **$0 paid media spend**.
+A **Video Website Card** attaches a destination website URL and headline overlay directly to the native autoplay video container. Tapping the video opens your landing page directly with **no "Ad" label** and **$0 paid media spend**.
 
 ---
 
@@ -22,36 +23,40 @@ A **Video Website Card** attaches your destination URL directly to the native vi
 
 | Spec | Recommended Value |
 | :--- | :--- |
-| **Container / Format** | `.mp4` (H.264 / AAC), `.mov`, or `.webm` |
+| **Container / Codec** | `.mp4` (`H.264 / AVC` + `AAC`, `yuv420p`, even dimensions, `faststart`), `.mov`, or `.webm` |
 | **Max File Size** | Up to **512 MB** |
-| **Aspect Ratios** | `16:9` (desktop/universal), `1:1` (balanced), `4:5` (highest mobile feed real estate), `9:16` |
-| **Card Headline** | `1–70` characters (overlay text on the card bar) |
-| **Post Caption** | `1–280` characters — keep free of raw `http(s)://` URLs so the card remains the sole click target |
-| **Card Reuse** | Once minted, a card URI can be reused across unlimited organic captions & launches |
+| **Aspect Ratios** | `16:9` (universal), `1:1` (balanced), `4:5` (high mobile feed height), `9:16` |
+| **Card Headline** | `1–70` characters (overlay text bar below video) |
+| **Post Caption** | `1–280` characters — omit raw `http(s)://` URLs so the card stays the sole click target |
+| **Card Reuse** | Once minted on X, a `card_uri` can be reused across unlimited fresh organic hooks & schedules |
 
 ---
 
-## Security Model: Official Account Delegation
+## Free Browser Tools (No Sign-Up)
 
-Instead of sharing passwords or browser cookies, organic card publishing works via X's native team access:
-- **X Delegate (`Contributor`)**: Grants posting permission without exposing login credentials, DMs, or account settings.
-- **X Ads (`Ad Manager`, $0 spend)**: Grants access strictly to mint native Video Website Card assets — no credit card or ad campaign required.
-- Revocable in one click anytime from `x.com/settings/delegate`.
+- [X Video & Funnel Audit](https://xpeli.com/tools/x-video-audit) — Audit any public X `@handle` or video URL to spot missed clickable-card traffic.
+- [Live X Card & Post Previewer](https://xpeli.com/tools/x-card-preview) — Preview clickable X video & image cards in Dark/Light mode and export 2x PNG mockups.
+- [X Video Codec & Spec Fixer](https://xpeli.com/tools/x-video-checker) — Diagnose incompatible HEVC/MOV/WebM/4K files and convert locally to X-ready H.264 MP4 via WebAssembly.
+- [HD Video Frame & Thumbnail Grabber](https://xpeli.com/tools/video-frame-grabber) — Step frame-by-frame and export native HD PNG/JPG/WebP frames.
 
 ---
 
 ## Full Guides & Playbooks
 
-- [How to Post Clickable Organic Video Cards on X Without Paying for Ads](https://xpeli.com/guides/how-to-post-clickable-organic-video-cards-on-x)
-- [X Video Website Card Specs & Aspect Ratios (2026 Cheat Sheet)](https://xpeli.com/guides/x-video-website-card-specs-2026)
-- [Organic Video Cards vs. X Video Ads: Real CPC & ROI Math](https://xpeli.com/guides/organic-video-cards-vs-x-video-ads-roi)
-- [How X Account Delegation Works (Zero Password Sharing)](https://xpeli.com/guides/x-account-delegation-security-guide)
-- [Free Caption A/B Testing with Reusable X Video Cards](https://xpeli.com/guides/ab-test-x-video-captions-free-card-reuse)
+- [Best Tools to Post Clickable Video Website Cards on X Organically (2026)](https://xpeli.com/guides/best-tools-clickable-video-cards-x)
+- [How to Post a Clickable Video on X Without Running Ads](https://xpeli.com/guides/how-to-post-clickable-video-on-x-without-ads)
+- [X Video Website Card Specs & Organic Publishing Guide (2026)](https://xpeli.com/guides/organic-video-website-card-x-guide)
+- [X Video Ads Cost vs. Organic Clickable Video Cards (ROI Math)](https://xpeli.com/guides/x-video-ads-cost-vs-organic-video-cards)
+- [How X Account Delegation Works Without Sharing Passwords](https://xpeli.com/guides/x-delegate-posting-without-sharing-password)
+- [How to A/B Test X Video Captions Using Free Card Reuse](https://xpeli.com/guides/ab-test-x-video-captions-free-reuse)
+- [How to Automate Clickable X Video Cards with Xpeli MCP Server](https://xpeli.com/guides/automate-x-video-cards-with-mcp)
 
 ---
 
 ## Links
 
-- **Live App & Interactive Preview**: [https://xpeli.com](https://xpeli.com)
+- **Live App & Interactive Demo**: [https://xpeli.com](https://xpeli.com)
+- **Hosted Remote MCP Server**: [https://github.com/xpeli-dev/xpeli-mcp](https://github.com/xpeli-dev/xpeli-mcp)
+- **Partner & Affiliate Program (25% Recurring)**: [https://xpeli.com/partners](https://xpeli.com/partners)
 - **Official X**: [@xpeliofficial](https://x.com/xpeliofficial)
 - **Support**: `support@xpeli.com`
